@@ -1,0 +1,17 @@
+build/
+*.o
+*.out
+*.exe
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.cmake
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
