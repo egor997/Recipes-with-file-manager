@@ -3,14 +3,6 @@
 #include <vector>
 #include "Ingredient.hpp"
 
-// Przepis kulinarny charakteryzuje się nazwą, czasem przygotowania potrawy, stopniem trudności 
-// (łatwy, średni, trudny), liczbą porcji gotowej potrawy oraz zestawem składników potrawy i opisem 
-// sposobu jej przygotowania. Każdy składnik jest reprezentowany przez nazwę i ilość potrzebną w 
-// danym przepisie. Możliwe jest sprawdzenie, czy dany składnik występuje w przepisie, edycja 
-// zestawu składników (dodanie nowych bez możliwości wprowadzania duplikatów, usuwanie i 
-// modyfikacja istniejących składników), sprawdzenie liczby składników o niezbędnej ilości nie 
-// większej niż dana oraz sortowanie składników wg nazw i wg ilości potrzebnych do realizacji 
-// przepisu.
 
 enum class Difficulty {
     EASY,
@@ -26,6 +18,26 @@ class Recipe {
         unsigned int ready_portions;
         std::vector<Ingredient> ingredients;
         std::string cooking_instructions;
-    public:
 
+        // validators
+        static void is_duplicate(const Ingredient& ingr);
+
+    public:
+        // getters
+
+        // setters
+        
+        // operations on ingredients
+        bool is_ingredient(const Ingredient& to_find) const;
+        bool is_ingredient_by_name(const std::string& to_find) const;
+        bool add_ingredient(const Ingredient& to_add);
+        bool add_ingredient_by_name(const std::string& name, int quantity);
+        bool remove_ingredient(const Ingredient& to_find);
+        bool remove_ingredient_by_name(const std::string& name);
+        // TODO: check if this modification of ingredients is enough
+        bool replace_ingredient_name(const Ingredient& ingredient, const std::string& name);
+        bool replace_ingredient_quantity(const Ingredient& ingredient, int quantity);
+        unsigned int get_ingredients_quantity_NotMore_input_count() const;
+        void sort_ingredients_by_name();
+        void sort_ingredients_by_quantity();
 };
