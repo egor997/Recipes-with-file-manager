@@ -3,9 +3,14 @@
 #include <iostream>
 #include <algorithm>
 
-int main() {
-    std::cout << "Trying to load recipes from txt file\n";
-    std::vector<Recipe> recipes = FileManager::load_recipes("../data/input_data.txt");
+int main(int argc, char* argv[]) {
+    std::string file_path = "../data/input_data.txt";
+    if (argc > 1) {
+        file_path = argv[1];
+    }
+
+    std::cout << "Trying to load recipes from txt file: " << file_path << "\n";
+    std::vector<Recipe> recipes = FileManager::load_recipes(file_path);
     
     if (recipes.empty()) {
         std::cerr << "No recipes loaded.\n";
