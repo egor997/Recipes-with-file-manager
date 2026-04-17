@@ -2,18 +2,18 @@
 #include "Recipe.hpp"
 
 TEST(RecipeTest, TestConstructor) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
 
     EXPECT_EQ(recipe.get_name(), "Pancakes");
     EXPECT_EQ(recipe.get_cooking_time(), "52h 30m");
     EXPECT_EQ(recipe.get_difficulty(), "Easy");
     EXPECT_EQ(recipe.get_ready_portions(), 4);
-    EXPECT_EQ(recipe.get_ingredients().size(), 0);
+    EXPECT_EQ(recipe.get_ingredients().size(), 1);
     EXPECT_EQ(recipe.get_cooking_instructions(), "Mix and fry.");
 }
 
 TEST(RecipeTest, TestGettersAndSetters) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     std::vector<Ingredient> ingredients = {
         Ingredient("flour", 200),
         Ingredient("milk", 300)
@@ -34,7 +34,7 @@ TEST(RecipeTest, TestGettersAndSetters) {
 }
 
 TEST(RecipeTest, InvalidNameEmpty) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     EXPECT_THROW({
         recipe.set_name("");
     }, std::invalid_argument);
@@ -45,7 +45,7 @@ TEST(RecipeTest, InvalidNameEmpty) {
 }
 
 TEST(RecipeTest, ValidCookingTimeFormats) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     EXPECT_NO_THROW(recipe.set_cooking_time("1h"));
     EXPECT_NO_THROW(recipe.set_cooking_time("45m"));
     EXPECT_NO_THROW(recipe.set_cooking_time("120m"));
@@ -55,7 +55,7 @@ TEST(RecipeTest, ValidCookingTimeFormats) {
 }
 
 TEST(RecipeTest, InvalidCookingTimeFormats) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     EXPECT_THROW({
         recipe.set_cooking_time("1 hour");
     }, std::invalid_argument);
@@ -74,7 +74,7 @@ TEST(RecipeTest, InvalidCookingTimeFormats) {
 }
 
 TEST(RecipeTest, ZeroCookingTime) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     EXPECT_THROW({
         recipe.set_cooking_time("0m");
     }, std::invalid_argument);
@@ -93,14 +93,14 @@ TEST(RecipeTest, ZeroCookingTime) {
 }
 
 TEST(RecipeTest, InvalidReadyPortions) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     EXPECT_THROW({
         recipe.set_ready_portions(0);
     }, std::invalid_argument);
 }
 
 TEST(RecipeTest, InvalidCookingInstructions) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("flour", 200)}, "Mix and fry.");
     EXPECT_THROW({
         recipe.set_cooking_instructions("");
     }, std::invalid_argument);
@@ -111,7 +111,7 @@ TEST(RecipeTest, InvalidCookingInstructions) {
 }
 
 TEST(RecipeTest, TestSetIngredients) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("oats", 200)}, "Mix and fry.");
     std::vector<Ingredient> ingr = {
         Ingredient("flour", 200),
         Ingredient("milk", 300)
@@ -127,35 +127,37 @@ TEST(RecipeTest, TestSetIngredients) {
     EXPECT_EQ(recipe.get_ingredients()[0].get_name(), "milk");
     EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 300);
     ingr = {};
-    EXPECT_NO_THROW(recipe.set_ingredients(ingr));
-    EXPECT_EQ(recipe.get_ingredients().size(), 0);
+    EXPECT_THROW({
+        recipe.set_ingredients(ingr);
+    }, std::invalid_argument);
+    EXPECT_EQ(recipe.get_ingredients().size(), 1);
 }
 
 TEST(RecipeTest, TestAddIngredient) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("oats", 200)}, "Mix and fry.");
     recipe.add_ingredient(Ingredient("flour", 200));
-    EXPECT_EQ(recipe.get_ingredients().size(), 1);
-    EXPECT_EQ(recipe.get_ingredients()[0].get_name(), "flour");
-    EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 200);
-    recipe.add_ingredient(Ingredient("milk", 1));
     EXPECT_EQ(recipe.get_ingredients().size(), 2);
-    EXPECT_EQ(recipe.get_ingredients()[1].get_name(), "milk");
-    EXPECT_EQ(recipe.get_ingredients()[1].get_quantity(), 1);
+    EXPECT_EQ(recipe.get_ingredients()[1].get_name(), "flour");
+    EXPECT_EQ(recipe.get_ingredients()[1].get_quantity(), 200);
+    recipe.add_ingredient(Ingredient("milk", 1));
+    EXPECT_EQ(recipe.get_ingredients().size(), 3);
+    EXPECT_EQ(recipe.get_ingredients()[2].get_name(), "milk");
+    EXPECT_EQ(recipe.get_ingredients()[2].get_quantity(), 1);
     EXPECT_THROW({
         recipe.add_ingredient(Ingredient("flour", 200));
     }, std::invalid_argument);
 }
 
 TEST(RecipeTest, TestAddIngredientByName) {
-    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {}, "Mix and fry.");
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("oats", 200)}, "Mix and fry.");
     recipe.add_ingredient_by_name("flour", 200);
-    EXPECT_EQ(recipe.get_ingredients().size(), 1);
-    EXPECT_EQ(recipe.get_ingredients()[0].get_name(), "flour");
-    EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 200);
-    recipe.add_ingredient_by_name("milk", 1);
     EXPECT_EQ(recipe.get_ingredients().size(), 2);
-    EXPECT_EQ(recipe.get_ingredients()[1].get_name(), "milk");
-    EXPECT_EQ(recipe.get_ingredients()[1].get_quantity(), 1);
+    EXPECT_EQ(recipe.get_ingredients()[1].get_name(), "flour");
+    EXPECT_EQ(recipe.get_ingredients()[1].get_quantity(), 200);
+    recipe.add_ingredient_by_name("milk", 1);
+    EXPECT_EQ(recipe.get_ingredients().size(), 3);
+    EXPECT_EQ(recipe.get_ingredients()[2].get_name(), "milk");
+    EXPECT_EQ(recipe.get_ingredients()[2].get_quantity(), 1);
     EXPECT_THROW({
         recipe.add_ingredient_by_name("flour", 200);
     }, std::invalid_argument);
