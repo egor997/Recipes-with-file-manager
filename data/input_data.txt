@@ -1,0 +1,7 @@
+Pancakes;52h 30m;Easy;4;Mix and fry;milk-300;flour-200;eggs-2;sugar-100;salt-50
+Omelette;10m;Easy;2;Fry eggs;eggs-3;milk-50;butter-20
+
+Oatmeal;2h;Easy;1;Cook oatmeal;oats-100;milk-200;sugar-10;salt-5
+Wrong;10m;Easy;1;Cook oatmeal
+Wrong2;10m;Easy;1;Cook oatmeal;oats-100;milk-200;sugar-10;salt-5;oats-100
+Chilli;1h;Medium;4;Cook chilli;beef-500;beans-200;tomatoes-400;onions-2;chilli-10

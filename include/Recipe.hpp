@@ -33,7 +33,7 @@ class Recipe {
         // getters
         std::string get_name() const;
         std::string get_cooking_time() const;
-        Difficulty get_difficulty() const;
+        std::string get_difficulty() const;
         unsigned int get_ready_portions() const;
         std::vector<Ingredient> get_ingredients() const;
         std::string get_cooking_instructions() const;
@@ -56,9 +56,10 @@ class Recipe {
         void add_ingredient_by_name(const std::string& name, int quantity);
         bool remove_ingredient(const Ingredient& to_find);
         bool remove_ingredient_by_name(const std::string& name);
-        // TODO: check if this modification of ingredients is enough
         bool replace_ingredient_name(const Ingredient& ingredient, const std::string& name);
         bool replace_ingredient_quantity(const Ingredient& ingredient, int quantity);
         void sort_ingredients_by_name();
         void sort_ingredients_by_quantity();
 };
+
+std::ostream& operator<<(std::ostream& os, const Recipe& recipe);

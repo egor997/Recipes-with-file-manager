@@ -6,7 +6,7 @@ TEST(RecipeTest, TestConstructor) {
 
     EXPECT_EQ(recipe.get_name(), "Pancakes");
     EXPECT_EQ(recipe.get_cooking_time(), "52h 30m");
-    EXPECT_EQ(recipe.get_difficulty(), Difficulty::EASY);
+    EXPECT_EQ(recipe.get_difficulty(), "Easy");
     EXPECT_EQ(recipe.get_ready_portions(), 4);
     EXPECT_EQ(recipe.get_ingredients().size(), 0);
     EXPECT_EQ(recipe.get_cooking_instructions(), "Mix and fry.");
@@ -27,7 +27,7 @@ TEST(RecipeTest, TestGettersAndSetters) {
 
     EXPECT_EQ(recipe.get_name(), "Oatmeal");
     EXPECT_EQ(recipe.get_cooking_time(), "21m");
-    EXPECT_EQ(recipe.get_difficulty(), Difficulty::HARD);
+    EXPECT_EQ(recipe.get_difficulty(), "Hard");
     EXPECT_EQ(recipe.get_ready_portions(), 2);
     EXPECT_EQ(recipe.get_ingredients().size(), 2);
     EXPECT_EQ(recipe.get_cooking_instructions(), "Mix and fry.");
@@ -222,3 +222,40 @@ TEST(RecipeTest, TestReplaceIngredientQuantity) {
     EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 300);
     EXPECT_FALSE(recipe.replace_ingredient_quantity(Ingredient("sugar", 200), 300));
 }
+
+TEST(RecipeTest, TestSortIngredientsByName) {
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("oat", 100), Ingredient("milk", 1), Ingredient("flour", 200)}, "Mix and fry.");
+    recipe.sort_ingredients_by_name();
+    EXPECT_EQ(recipe.get_ingredients()[0].get_name(), "flour");
+    EXPECT_EQ(recipe.get_ingredients()[1].get_name(), "milk");
+    EXPECT_EQ(recipe.get_ingredients()[2].get_name(), "oat");
+    recipe.remove_ingredient_by_name("flour");
+    recipe.sort_ingredients_by_name();
+    EXPECT_EQ(recipe.get_ingredients()[0].get_name(), "milk");
+    EXPECT_EQ(recipe.get_ingredients()[1].get_name(), "oat");
+    recipe.remove_ingredient_by_name("milk");
+    recipe.sort_ingredients_by_name();
+    EXPECT_EQ(recipe.get_ingredients()[0].get_name(), "oat");
+    recipe.remove_ingredient_by_name("oat");
+    recipe.sort_ingredients_by_name();
+    EXPECT_EQ(recipe.get_ingredients().size(), 0);
+}
+
+TEST(RecipeTest, TestSortIngredientsByQuantity) {
+    Recipe recipe("Pancakes", "52h 30m", Difficulty::EASY, 4, {Ingredient("oat", 100), Ingredient("milk", 1), Ingredient("flour", 200)}, "Mix and fry.");
+    recipe.sort_ingredients_by_quantity();
+    EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 1);
+    EXPECT_EQ(recipe.get_ingredients()[1].get_quantity(), 100);
+    EXPECT_EQ(recipe.get_ingredients()[2].get_quantity(), 200);
+    recipe.remove_ingredient_by_name("milk");
+    recipe.sort_ingredients_by_quantity();
+    EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 100);
+    EXPECT_EQ(recipe.get_ingredients()[1].get_quantity(), 200);
+    recipe.remove_ingredient_by_name("oat");
+    recipe.sort_ingredients_by_quantity();
+    EXPECT_EQ(recipe.get_ingredients()[0].get_quantity(), 200);
+    recipe.remove_ingredient_by_name("flour");
+    recipe.sort_ingredients_by_quantity();
+    EXPECT_EQ(recipe.get_ingredients().size(), 0);
+}
+    

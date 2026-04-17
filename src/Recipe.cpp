@@ -55,7 +55,14 @@ void Recipe::validate_ready_portions(unsigned int val) {
 // Getters
 std::string Recipe::get_name() const { return name; }
 std::string Recipe::get_cooking_time() const { return cooking_time; }
-Difficulty Recipe::get_difficulty() const { return difficulty; }
+std::string Recipe::get_difficulty() const {
+    switch(difficulty){
+        case Difficulty::EASY: return "Easy";
+        case Difficulty::MEDIUM: return "Medium";
+        case Difficulty::HARD: return "Hard";
+        default: return "Unknown";
+    }
+}
 unsigned int Recipe::get_ready_portions() const { return ready_portions; }
 std::vector<Ingredient> Recipe::get_ingredients() const { return ingredients; }
 std::string Recipe::get_cooking_instructions() const { return cooking_instructions; }
@@ -82,6 +89,9 @@ void Recipe::set_ready_portions(unsigned int new_val) {
 
 void Recipe::set_ingredients(const std::vector<Ingredient>& new_val) {
     contains_duplicates(new_val);
+    if(new_val.empty()){
+        throw std::invalid_argument("Ingredients cannot be empty");
+    }
     ingredients = new_val;
 }
 
@@ -162,4 +172,26 @@ unsigned int Recipe::get_ingredients_quantity_NotMore_input_count(int input_coun
     return ingr.get_quantity() <= input_count;
     });
     return std::ranges::distance(filtered_ingredients);
+}
+
+void Recipe::sort_ingredients_by_name() {
+    std::ranges::sort(ingredients, {}, &Ingredient::get_name);
+}
+
+void Recipe::sort_ingredients_by_quantity() {
+    std::ranges::sort(ingredients, {}, &Ingredient::get_quantity);
+}
+
+// overloading operators
+std::ostream& operator<<(std::ostream& os, const Recipe& recipe) {
+    os << "\nRecipe: " << recipe.get_name() << std::endl;
+    os << "Cooking time: " << recipe.get_cooking_time() << std::endl;
+    os << "Difficulty: " << recipe.get_difficulty() << std::endl;
+    os << "Ready portions: " << recipe.get_ready_portions() << std::endl;
+    os << "Ingredients: " << std::endl;
+    std::ranges::for_each(recipe.get_ingredients(), [&os](const Ingredient& ingredient) {
+        os << ingredient.get_name() << " - " << ingredient.get_quantity() << std::endl;
+    });
+    os << "Cooking instructions: " << recipe.get_cooking_instructions() << std::endl;
+    return os;
 }
